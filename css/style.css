@@ -55,7 +55,12 @@ body {
   top: 0;
   z-index: 30;
 }
-.app-bar-title { font-size: 22px; font-weight: 400; color: var(--md-on-surface); white-space: nowrap; }
+.app-bar-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.app-bar-logo { width: 32px; height: 32px; object-fit: contain; flex: none; }
+.app-bar-title {
+  font-size: 20px; font-weight: 700; color: var(--md-on-surface);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 .app-bar-actions { display: flex; align-items: center; gap: 4px; }
 
 .md-btn {
