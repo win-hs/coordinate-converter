@@ -96,10 +96,15 @@ body {
 
 #app-subtitle { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
 
-@media (max-width: 720px) {
-  .app-bar { height: auto; padding: 8px 12px; flex-wrap: wrap; }
-  .app-bar-title { font-size: 18px; }
-  .md-btn { font-size: 13px; padding: 0 10px; }
+@media (max-width: 768px) {
+  .app-bar { height: 56px; padding: 0 8px 0 12px; gap: 8px; }
+  .app-bar-title { font-size: 15px; }
+  .app-bar-logo { width: 26px; height: 26px; }
+  .app-bar-actions { gap: 0; }
+  /* Icon-only actions: zero out the label but keep it for screen readers */
+  .md-btn { font-size: 0; gap: 0; padding: 0; width: 44px; height: 44px; justify-content: center; }
+  .md-btn svg { width: 22px; height: 22px; }
+  .visit-chip { display: none; }
 }
 
 /* Cards */
@@ -224,6 +229,23 @@ textarea[readonly] { background: #fafbfc; }
 code { background: #eef1f4; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
 
 /* Responsive */
-@media (max-width: 640px) {
+@media (max-width: 768px) {
+  #app { padding: 16px 12px 40px; }
+  #app-subtitle { font-size: 13px; margin-bottom: 14px; }
   .io-grid { grid-template-columns: 1fr; }
+
+  /* Source / swap / target stack vertically; swap spans the full width */
+  .sys-row { grid-template-columns: 1fr; gap: 10px; }
+  .btn-swap { width: 100%; height: 44px; }
+
+  .axis-row { gap: 8px; }
+  .axis-row .inline-note { flex-basis: 100%; }
+
+  /* Touch targets and iOS-safe input sizing */
+  .radio-btn { padding: 11px 16px; font-size: 14px; }
+  .btn-primary, .btn-secondary { height: 44px; }
+  .sys-select { font-size: 16px; padding: 11px 10px; }
+  textarea { font-size: 16px; min-height: 150px; }
+  .link-btn { padding: 8px 0; font-size: 14px; }
+  .io-hint { font-size: 11px; }
 }
