@@ -15,6 +15,7 @@ const SYSTEMS = [
   {
     key: 'WGS84',
     label: 'WGS84　EPSG:4326',
+    labelEn: 'WGS84　EPSG:4326',
     kind: 'geographic',
     proj: '+proj=longlat +datum=WGS84 +no_defs',
     example: [[121.5645, 25.0339], [120.9876, 23.5566]],
@@ -22,6 +23,7 @@ const SYSTEMS = [
   {
     key: 'TWD97_121',
     label: 'TWD97 / TM2 121　EPSG:3826（臺灣本島）',
+    labelEn: 'TWD97 / TM2 121　EPSG:3826 (Taiwan)',
     kind: 'projected',
     proj: '+proj=tmerc +lat_0=0 +lon_0=121 +k=0.9999 +x_0=250000 +y_0=0 ' +
           '+ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs',
@@ -30,6 +32,7 @@ const SYSTEMS = [
   {
     key: 'TWD97_119',
     label: 'TWD97 / TM2 119　EPSG:3825（澎湖、金門、馬祖）',
+    labelEn: 'TWD97 / TM2 119　EPSG:3825 (Penghu, Kinmen, Matsu)',
     kind: 'projected',
     proj: '+proj=tmerc +lat_0=0 +lon_0=119 +k=0.9999 +x_0=250000 +y_0=0 ' +
           '+ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs',
@@ -38,6 +41,7 @@ const SYSTEMS = [
   {
     key: 'TWD67_121',
     label: 'TWD67 / TM2 121　EPSG:3828（臺灣本島）',
+    labelEn: 'TWD67 / TM2 121　EPSG:3828 (Taiwan)',
     kind: 'projected',
     // TWD67 is based on the Hu Tzu Shan 1950 datum (GRS67 ellipsoid).
     // Use the official 3-param Helmert shift to WGS84 (EPSG:1828). The 7-param
@@ -50,6 +54,7 @@ const SYSTEMS = [
   {
     key: 'TWD67_119',
     label: 'TWD67 / TM2 119　EPSG:3827（澎湖、金門、馬祖）',
+    labelEn: 'TWD67 / TM2 119　EPSG:3827 (Penghu, Kinmen, Matsu)',
     kind: 'projected',
     proj: '+proj=tmerc +lat_0=0 +lon_0=119 +k=0.9999 +x_0=250000 +y_0=0 ' +
           '+ellps=aust_SA +towgs84=-637,-549,-203 +units=m +no_defs',
@@ -148,19 +153,22 @@ function convertText(text, srcKey, dstKey, axisOrder) {
 }
 
 /** Short hint describing the expected/produced field order for a system. */
-function axisHint(system, axisOrder) {
+function axisHint(system, axisOrder, lang) {
   if (system.kind === 'geographic') {
+    if (lang === 'en') return axisOrder === 'latlon' ? 'Lat, Lon (degrees)' : 'Lon, Lat (degrees)';
     return axisOrder === 'latlon' ? '緯度, 經度（度）' : '經度, 緯度（度）';
   }
-  return 'X(E), Y(N)（公尺）';
+  return lang === 'en' ? 'X(E), Y(N) (metres)' : 'X(E), Y(N)（公尺）';
 }
 
 /** Build the input placeholder text (example rows) for a source system. */
-function examplePlaceholder(system, axisOrder) {
+function examplePlaceholder(system, axisOrder, lang) {
   const rows = system.example.map(pair => {
     const p = (system.kind === 'geographic' && axisOrder === 'latlon')
       ? [pair[1], pair[0]] : pair;
     return p.join(', ');
   });
-  return '每行一筆，支援「x y」或「x,y」\n例：\n' + rows.join('\n');
+  return (lang === 'en'
+    ? 'One pair per line, "x y" or "x,y"\nExample:\n'
+    : '每行一筆，支援「x y」或「x,y」\n例：\n') + rows.join('\n');
 }

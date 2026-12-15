@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-TW" data-fb-title-zh="Coord-Converter：座標批次轉換工具" data-fb-title-en="Coord-Converter: Batch Coordinate Converter">
 <head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-47N93VC0CC"></script>
@@ -29,6 +29,9 @@
   <!-- proj4js (coordinate transformation engine) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.11.0/proj4.js"></script>
 
+  <!-- Field-Box shared UI: theme (icon toggle) + 中文/EN, remembered across all tools -->
+  <script src="https://win-hs.github.io/portfolio/assets/js/field-box-ui.js"></script>
+  <link rel="stylesheet" href="https://win-hs.github.io/portfolio/assets/css/field-box-ui.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -36,46 +39,51 @@
 <header class="app-bar">
   <div class="app-bar-brand">
     <img class="app-bar-logo" src="logo.png" alt="">
-    <h1 class="app-bar-title">Coord-Converter：座標批次轉換工具</h1>
+    <h1 class="app-bar-title" data-i18n-zh="Coord-Converter：座標批次轉換工具" data-i18n-en="Coord-Converter: Batch Coordinates">Coord-Converter：座標批次轉換工具</h1>
   </div>
   <nav class="app-bar-actions">
     <a class="md-btn" href="https://win-hs.github.io/portfolio/field-box/">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2z"/></svg>
-      返回 Field-Box 首頁
+      <span data-i18n-zh="返回 Field-Box 首頁" data-i18n-en="Back to Field-Box">返回 Field-Box 首頁</span>
     </a>
     <button type="button" class="md-btn fb-contact-open" data-tool="Coord-Converter">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
-      回報問題
+      <span data-i18n-zh="回報問題" data-i18n-en="Report a problem">回報問題</span>
     </button>
-    <span class="visit-chip">總造訪次數<b id="visits">--------</b></span>
+    <span class="visit-chip"><span data-i18n-zh="造訪" data-i18n-en="Visits">造訪</span><b id="visits">—</b><span data-i18n-zh="次" data-i18n-en="">次</span></span>
+    <button type="button" class="fb-icon-btn" data-fb-theme-toggle aria-label="切換夜間模式"></button>
+    <span class="fb-lang" role="group" aria-label="Language">
+      <button type="button" data-fb-lang="zh">中文</button>
+      <button type="button" data-fb-lang="en">EN</button>
+    </span>
   </nav>
 </header>
 
 <div id="app">
 
-  <p id="app-subtitle">WGS84 · TWD67 · TWD97（二度分帶 119° / 121°）批次互轉</p>
+  <p id="app-subtitle" data-i18n-zh="WGS84 · TWD67 · TWD97（二度分帶 119° / 121°）批次互轉" data-i18n-en="Batch conversion between WGS84, TWD67 and TWD97 (TM2 119° / 121°)">WGS84 · TWD67 · TWD97（二度分帶 119° / 121°）批次互轉</p>
 
   <!-- ① 系統選擇 -->
   <section class="card">
     <div class="sys-row">
       <div class="sys-col">
-        <label class="field-label" for="src-sys">來源座標系統</label>
+        <label class="field-label" for="src-sys" data-i18n-zh="來源座標系統" data-i18n-en="Source system">來源座標系統</label>
         <select id="src-sys" class="sys-select"></select>
       </div>
-      <button id="btn-swap" class="btn-swap" title="對調來源與目標">⇄</button>
+      <button id="btn-swap" class="btn-swap" title="對調來源與目標" data-i18n-title-zh="對調來源與目標" data-i18n-title-en="Swap source and target">⇄</button>
       <div class="sys-col">
-        <label class="field-label" for="dst-sys">目標座標系統</label>
+        <label class="field-label" for="dst-sys" data-i18n-zh="目標座標系統" data-i18n-en="Target system">目標座標系統</label>
         <select id="dst-sys" class="sys-select"></select>
       </div>
     </div>
 
     <div class="axis-row" id="axis-row">
-      <span class="axis-label">經緯度順序</span>
+      <span class="axis-label" data-i18n-zh="經緯度順序" data-i18n-en="Lat/lon order">經緯度順序</span>
       <div class="radio-group">
-        <button id="btn-axis-lonlat" class="radio-btn active">經度, 緯度</button>
-        <button id="btn-axis-latlon" class="radio-btn">緯度, 經度</button>
+        <button id="btn-axis-lonlat" class="radio-btn active" data-i18n-zh="經度, 緯度" data-i18n-en="Lon, Lat">經度, 緯度</button>
+        <button id="btn-axis-latlon" class="radio-btn" data-i18n-zh="緯度, 經度" data-i18n-en="Lat, Lon">緯度, 經度</button>
       </div>
-      <span class="inline-note">僅影響 WGS84 經緯度欄位</span>
+      <span class="inline-note" data-i18n-zh="僅影響 WGS84 經緯度欄位" data-i18n-en="Only affects WGS84 lat/lon fields">僅影響 WGS84 經緯度欄位</span>
     </div>
   </section>
 
@@ -83,26 +91,27 @@
   <section class="io-grid">
     <div class="card io-card">
       <div class="io-head">
-        <label class="field-label" for="input">原始座標</label>
+        <label class="field-label" for="input" data-i18n-zh="原始座標" data-i18n-en="Input coordinates">原始座標</label>
         <span id="src-hint" class="io-hint"></span>
       </div>
       <textarea id="input" spellcheck="false"></textarea>
       <div class="io-actions">
-        <button id="btn-convert" class="btn-primary">轉換 →</button>
-        <button id="btn-clear" class="btn-secondary">清空</button>
+        <button id="btn-convert" class="btn-primary" data-i18n-zh="轉換 →" data-i18n-en="Convert →">轉換 →</button>
+        <button id="btn-clear" class="btn-secondary" data-i18n-zh="清空" data-i18n-en="Clear">清空</button>
       </div>
     </div>
 
     <div class="card io-card">
       <div class="io-head">
-        <label class="field-label" for="output">轉換結果</label>
+        <label class="field-label" for="output" data-i18n-zh="轉換結果" data-i18n-en="Result">轉換結果</label>
         <span id="dst-hint" class="io-hint"></span>
       </div>
       <textarea id="output" spellcheck="false" readonly
-        placeholder="結果會逐行對應顯示於此"></textarea>
+        placeholder="結果會逐行對應顯示於此"
+        data-i18n-placeholder-zh="結果會逐行對應顯示於此" data-i18n-placeholder-en="Results appear here, line by line"></textarea>
       <div class="io-actions">
-        <button id="btn-copy" class="btn-secondary">📋 複製結果</button>
-        <span id="copy-note" class="inline-note" hidden>已複製</span>
+        <button id="btn-copy" class="btn-secondary" data-i18n-zh="📋 複製結果" data-i18n-en="📋 Copy result">📋 複製結果</button>
+        <span id="copy-note" class="inline-note" hidden data-i18n-zh="已複製" data-i18n-en="Copied">已複製</span>
       </div>
     </div>
   </section>
@@ -112,11 +121,11 @@
     <button id="help-toggle" class="link-btn">❓ 使用說明 ▶</button>
     <div id="help-body" hidden>
       <ul>
-        <li><b>輸入格式</b>：每行一筆座標，兩數字之間用空白或逗號分隔（如 <code>121.5 25.0</code> 或 <code>121.5,25.0</code>）。</li>
-        <li><b>經緯度順序</b>：WGS84 預設「經度, 緯度」，可切換為「緯度, 經度」。TM2 投影系統一律為「X(E), Y(N)」公尺。</li>
-        <li><b>二度分帶</b>：台灣本島用 121°；澎湖、金門、馬祖等外島用 119°。</li>
-        <li><b>精度</b>：座標輸出一律 6 位小數。TWD67↔TWD97 使用 proj4 標準參數。</li>
-        <li><b>無法解析的行</b>：非數值、欄位數不對等無法轉換的行，會原樣輸出、不影響其他行。</li>
+        <li data-i18n-html-zh="<b>輸入格式</b>：每行一筆座標，兩數字之間用空白或逗號分隔（如 <code>121.5 25.0</code> 或 <code>121.5,25.0</code>）。" data-i18n-html-en="<b>Input format</b>: one coordinate pair per line, separated by a space or comma (e.g. <code>121.5 25.0</code> or <code>121.5,25.0</code>)."><b>輸入格式</b>：每行一筆座標，兩數字之間用空白或逗號分隔（如 <code>121.5 25.0</code> 或 <code>121.5,25.0</code>）。</li>
+        <li data-i18n-html-zh="<b>經緯度順序</b>：WGS84 預設「經度, 緯度」，可切換為「緯度, 經度」。TM2 投影系統一律為「X(E), Y(N)」公尺。" data-i18n-html-en="<b>Lat/lon order</b>: WGS84 defaults to “Lon, Lat” and can switch to “Lat, Lon”. TM2 systems are always “X(E), Y(N)” in metres."><b>經緯度順序</b>：WGS84 預設「經度, 緯度」，可切換為「緯度, 經度」。TM2 投影系統一律為「X(E), Y(N)」公尺。</li>
+        <li data-i18n-html-zh="<b>二度分帶</b>：台灣本島用 121°；澎湖、金門、馬祖等外島用 119°。" data-i18n-html-en="<b>TM2 zone</b>: use 121° for Taiwan proper; 119° for Penghu, Kinmen, Matsu and other offshore islands."><b>二度分帶</b>：台灣本島用 121°；澎湖、金門、馬祖等外島用 119°。</li>
+        <li data-i18n-html-zh="<b>精度</b>：座標輸出一律 6 位小數。TWD67↔TWD97 使用 proj4 標準參數。" data-i18n-html-en="<b>Precision</b>: output is always 6 decimal places. TWD67↔TWD97 uses standard proj4 parameters."><b>精度</b>：座標輸出一律 6 位小數。TWD67↔TWD97 使用 proj4 標準參數。</li>
+        <li data-i18n-html-zh="<b>無法解析的行</b>：非數值、欄位數不對等無法轉換的行，會原樣輸出、不影響其他行。" data-i18n-html-en="<b>Unparseable lines</b>: lines that cannot be converted are passed through unchanged and do not affect other lines."><b>無法解析的行</b>：非數值、欄位數不對等無法轉換的行，會原樣輸出、不影響其他行。</li>
       </ul>
     </div>
   </section>
@@ -129,7 +138,7 @@
 (function () {
   fetch('https://abacus.jasoncameron.dev/hit/coordinate-converter-awen-9/live-visits')
     .then(r => r.json())
-    .then(j => { document.getElementById('visits').textContent = String(Number(j.value)).padStart(8, '0'); })
+    .then(j => { document.getElementById('visits').textContent = Number(j.value).toLocaleString('en-US'); })
     .catch(() => { document.getElementById('visits').textContent = '—'; });
 })();
 </script>
