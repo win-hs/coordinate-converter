@@ -13,19 +13,28 @@
   const dstHint = $('dst-hint');
 
   let axisOrder = 'lonlat'; // 'lonlat' (default) | 'latlon'
+  const lang = () => (window.FieldBoxUI ? window.FieldBoxUI.lang : 'zh');
 
-  // ── Populate system dropdowns ──────────────────────────────────────
-  SYSTEMS.forEach(s => {
-    srcSel.add(new Option(s.label, s.key));
-    dstSel.add(new Option(s.label, s.key));
-  });
-  srcSel.value = 'WGS84';
-  dstSel.value = 'TWD97_121';
+  // ── Populate system dropdowns (rebuilt on language change) ─────────
+  function populateSystems() {
+    const srcVal = srcSel.value || 'WGS84';
+    const dstVal = dstSel.value || 'TWD97_121';
+    srcSel.innerHTML = '';
+    dstSel.innerHTML = '';
+    SYSTEMS.forEach(s => {
+      const label = lang() === 'en' ? s.labelEn : s.label;
+      srcSel.add(new Option(label, s.key));
+      dstSel.add(new Option(label, s.key));
+    });
+    srcSel.value = srcVal;
+    dstSel.value = dstVal;
+  }
+  populateSystems();
 
   // ── Hints reflecting current systems + axis order ──────────────────
   function refreshHints() {
-    srcHint.textContent = axisHint(getSystem(srcSel.value), axisOrder);
-    dstHint.textContent = axisHint(getSystem(dstSel.value), axisOrder);
+    srcHint.textContent = axisHint(getSystem(srcSel.value), axisOrder, lang());
+    dstHint.textContent = axisHint(getSystem(dstSel.value), axisOrder, lang());
   }
 
   // The lat/lon order toggle only matters when WGS84 (geographic) is involved.
@@ -37,7 +46,7 @@
 
   // Input placeholder follows the chosen source coordinate system.
   function refreshPlaceholder() {
-    inputEl.placeholder = examplePlaceholder(getSystem(srcSel.value), axisOrder);
+    inputEl.placeholder = examplePlaceholder(getSystem(srcSel.value), axisOrder, lang());
   }
 
   function refreshUI() {
@@ -102,7 +111,7 @@
     const body = $('help-body');
     const open = body.hidden;
     body.hidden = !open;
-    $('help-toggle').textContent = open ? '❓ 使用說明 ▼' : '❓ 使用說明 ▶';
+    refreshHelpToggle();
   });
 
   // Ctrl/Cmd+Enter to convert from the input box.
@@ -110,5 +119,19 @@
     if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); run(); }
   });
 
+  function refreshHelpToggle() {
+    const open = !$('help-body').hidden;
+    const label = lang() === 'en' ? '❓ How to use' : '❓ 使用說明';
+    $('help-toggle').textContent = label + (open ? ' ▼' : ' ▶');
+  }
+
+  // Shared Field-Box UI language switch: rebuild dynamic strings.
+  document.addEventListener('fb:langchange', () => {
+    populateSystems();
+    refreshUI();
+    refreshHelpToggle();
+  });
+
   refreshUI();
+  refreshHelpToggle();
 })();
