@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="zh-TW" data-fb-title-zh="Coord-Converter：座標批次轉換工具" data-fb-title-en="Coord-Converter: Batch Coordinate Converter">
+<html lang="zh-TW" data-fb-title-zh="Coord-Converter：座標批次轉換工具" data-fb-title-en="Coord-Converter: Batch Coordinate Converter"
+      data-fb-desc-zh="免費線上座標轉換器，WGS84 經緯度與 TWD67 / TWD97 二度分帶（TM2）互相轉換，支援一次批次轉換多筆座標。純網頁工具，免安裝、資料不上傳。"
+      data-fb-desc-en="Free online coordinate converter: batch-convert between WGS84 lat/lon and TWD67 / TWD97 TM2 (119° / 121°). Runs in your browser — no install, no upload.">
 <head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-47N93VC0CC"></script>
@@ -19,6 +21,46 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://win-hs.github.io/coordinate-converter/">
   <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="Field-Box 野外調查工具箱">
+  <meta property="og:image" content="https://win-hs.github.io/coordinate-converter/logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Coord-Converter：座標批次轉換工具">
+  <meta name="twitter:description" content="WGS84 經緯度與 TWD67 / TWD97 二度分帶互相轉換，支援批次轉換。">
+  <meta name="twitter:image" content="https://win-hs.github.io/coordinate-converter/logo.png">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131314">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Coord-Converter：座標批次轉換工具",
+    "alternateName": "Coord-Converter: Batch Coordinate Converter",
+    "url": "https://win-hs.github.io/coordinate-converter/",
+    "description": "免費線上座標轉換器，WGS84 經緯度與 TWD67 / TWD97 二度分帶（TM2）互相轉換，支援一次批次轉換多筆座標。純網頁工具，免安裝、資料不上傳。",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "inLanguage": ["zh-TW", "en"],
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
+    "featureList": [
+      "WGS84 與 TWD97 二度分帶（121° / 119°）互轉",
+      "WGS84 與 TWD67 二度分帶互轉",
+      "多筆座標批次轉換",
+      "經緯度順序切換",
+      "資料只在瀏覽器處理，不上傳"
+    ],
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Field-Box 野外調查工具箱",
+      "url": "https://win-hs.github.io/portfolio/field-box/"
+    }
+  }
+  </script>
 
   <!-- Roboto（介面）/ Roboto Mono（數值）/ 思源黑體（中文） -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,10 +77,11 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<noscript><p style="padding:16px">這個工具需要 JavaScript 才能運作。This tool requires JavaScript.</p></noscript>
 
 <header class="app-bar">
   <div class="app-bar-brand">
-    <img class="app-bar-logo" src="logo.png" alt="">
+    <img class="app-bar-logo" src="logo.png" alt="Coord-Converter logo" width="32" height="32">
     <h1 class="app-bar-title" data-i18n-zh="Coord-Converter：座標批次轉換工具" data-i18n-en="Coord-Converter: Batch Coordinates">Coord-Converter：座標批次轉換工具</h1>
   </div>
   <nav class="app-bar-actions">
@@ -51,7 +94,10 @@
       <span data-i18n-zh="回報問題" data-i18n-en="Report a problem">回報問題</span>
     </button>
     <span class="visit-chip"><span data-i18n-zh="造訪" data-i18n-en="Visits">造訪</span><b id="visits">—</b><span data-i18n-zh="次" data-i18n-en="">次</span></span>
-    <button type="button" class="fb-icon-btn" data-fb-theme-toggle aria-label="切換夜間模式"></button>
+    <span class="fb-theme" role="group" aria-label="Theme">
+      <button type="button" data-fb-theme="light" aria-label="日間模式"></button>
+      <button type="button" data-fb-theme="dark" aria-label="夜間模式"></button>
+    </span>
     <span class="fb-lang" role="group" aria-label="Language">
       <button type="button" data-fb-lang="zh">中文</button>
       <button type="button" data-fb-lang="en">EN</button>
